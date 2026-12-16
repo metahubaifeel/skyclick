@@ -1,0 +1,29 @@
+# Local build / development artifacts
+/freefall/
+/dist/
+/logs/
+/runs/
+/.pi/
+/.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+.pytest_cache/
+calc-before.png
+
+# Never commit the 74 MB AppImage or generated media intermediates
+*.AppImage
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.srt
+*.tsv
+*.jsonl.bak
+
+# Local configuration and secrets
+.env
+.env.*
+config.toml

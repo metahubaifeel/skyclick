@@ -1,0 +1,11 @@
+Processing request of type ListToolsRequest
+server: freefall 1.30.0
+TOOL freefall_observe - Return the latest JPEG, frame sequence, mode, label and task states.
+TOOL freefall_run_task - Start a task in `mode`, or in the app's current mode (Background by default; dry-run
+TOOL freefall_task_status - Look up one task by numeric ID, including notes and completion state. An ID from
+TOOL freefall_tasks - List this session's active, queued, done and stopped tasks.
+TOOL freefall_act - Run validated command lines in order through safety in the current mode. Coordinates are JPEG pixels
+TOOL freefall_point - Hand one short mouse step, e.g. 'Click the "Apply" button', to the pointer lane (Dexter).
+TOOL freefall_decide - Ask predicate, choice (options) or score (levels) questions about the screen without acting.
+TOOL freefall_stop - Cancel the current task and pending commands. A fresh frame is required to resume.
+TOOL freefall_set_mode - Select a supported input mode while idle. Only the app can grant drive consent.

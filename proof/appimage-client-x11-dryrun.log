@@ -1,0 +1,8 @@
+Freefall is sharing your full screen (display 1) with the brain at ws://127.0.0.1:8786/v1/session until this run ends. Press Esc twice to stop everything (on Wayland: the stop shortcut you confirm).
+session s_84daa422399e4c75b669945cfa94dab1 with freefall/0.2
+c_000000000001 ok=true 
+c_000000000002 ok=true 
+c_000000000003 ok=true 
+c_000000000004 ok=true 
+c_000000000005 ok=true 
+say: This is a dry run. I plan every click and key, and post nothing.

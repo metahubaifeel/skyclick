@@ -1,0 +1,58 @@
+App=gnome-calculator (pid 2954407)
+Window: "计算器", App: gnome-calculator.
+
+0 frame 计算器, Secondary Actions: win.undo, win.close, win.redo, win.paste, window.close, win.show-help-overlay, window.minimize, window.toggle-maximized, win.clear, win.copy, default.activate
+	1 panel
+		2 panel
+			3 panel
+				4 scroll pane
+					5 list
+						6 list item, Text: 7+8 = 15
+							7 panel
+								8 label 7+8, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+								9 label =, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+								10 label 15, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+						11 list item, Text: 12×34 = 408
+							12 panel
+								13 label 12×34, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+								14 label =, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+								15 label 408, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+				16 panel
+					17 scroll pane
+						18 text 408, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, clipboard.cut, selection.select-all, menu.popup
+					19 text, Secondary Actions: clipboard.copy, clipboard.paste, selection.delete, clipboard.cut, menu.popup, selection.select-all
+			20 panel, Secondary Actions: cal.insert-character, cal.factorize, cal.square, cal.clear, cal.subtract, cal.insert-exponent, cal.solve, cal.insert-numeric-point, cal.undo
+				21 panel
+					22 push button 4
+					23 push button 7
+					24 push button 8
+					25 push button 9
+					26 push button 5
+					27 push button 6
+					28 push button mod
+					29 push button ÷
+					30 push button 1
+					31 push button 2
+					32 push button 0
+					33 push button .
+					34 push button 3
+					35 push button ×
+					36 push button −
+					37 push button +
+					38 push button π
+					39 push button √
+					40 push button x2
+					41 push button C
+					42 push button (
+					43 push button )
+					44 push button %
+					45 push button =
+		46 panel
+			47 push button 撤消
+			48 push button 基本
+			49 panel
+				50 push button 主菜单
+				51 panel
+					52 push button 最小化
+					53 push button 最大化
+					54 push button 关闭

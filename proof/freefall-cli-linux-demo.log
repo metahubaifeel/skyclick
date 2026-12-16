@@ -1,0 +1,3 @@
+[  0.000] freefall 0.2.0 | mode=dry-run (nothing is injected) | session 20261216-231420-381b9c
+[  0.000] provider=fake:demo decider=local
+[  0.001] capture unavailable: No module named 'Quartz'

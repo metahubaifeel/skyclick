@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#121a30"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .title { font-size: 34px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.5px; }
+      .subtitle { font-size: 15px; fill: #94a3b8; }
+      .box-title { font-size: 17px; font-weight: 700; fill: #f1f5f9; }
+      .box-sub { font-size: 13px; fill: #cbd5e1; }
+      .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 12.5px; fill: #bae6fd; }
+      .tag { font-size: 11px; font-weight: 700; fill: #0b1020; }
+      .edge-label { font-size: 12px; fill: #7dd3fc; }
+      .foot { font-size: 12.5px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="840" rx="24" fill="url(#bg)"/>
+  <circle cx="1260" cy="80" r="180" fill="#38bdf8" opacity="0.06"/>
+  <circle cx="120" cy="760" r="220" fill="#818cf8" opacity="0.06"/>
+
+  <text x="64" y="72" class="title">Skyclick architecture</text>
+  <text x="64" y="100" class="subtitle">Open-source Skydive for Linux · local Chinese/English voice · AT-SPI accessibility actions through Orca</text>
+
+  <!-- input row -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="140" width="380" height="84" rx="14" fill="#13203a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="86" y="171" class="box-title">Voice (Chinese / English)</text>
+    <text x="86" y="197" class="box-sub">./skyclick listen  ·  push-to-talk: SPACE / ENTER</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="482" y="140" width="320" height="84" rx="14" fill="#13203a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="504" y="171" class="box-title">Text</text>
+    <text x="504" y="197" class="mono">./skyclick say "用计算器算 12 乘 34"</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="840" y="140" width="496" height="84" rx="14" fill="#1a1730" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="862" y="171" class="box-title">Local STT — offline Whisper (CPU)</text>
+    <text x="862" y="197" class="box-sub">~/.cache/whisper/small.pt  ·  ffmpeg 16 kHz WAV  ·  optional --stt-cmd</text>
+  </g>
+
+  <!-- arrows input -->
+  <path d="M444 182 H 472" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M802 182 H 830" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- adapter -->
+  <g filter="url(#shadow)">
+    <rect x="240" y="282" width="760" height="86" rx="14" fill="#122a2b" stroke="#2dd4bf" stroke-opacity="0.55"/>
+    <text x="264" y="313" class="box-title">Instruction adapter (src/skyclick/translate.py)</text>
+    <text x="264" y="339" class="box-sub">Chinese → concise English prompt for Freefall's English planner · falls back to the original text on failure</text>
+    <text x="264" y="357" class="mono">tested default: translate_zh = true   |   --no-translate sends raw Chinese</text>
+  </g>
+  <path d="M960 224 V 252 Q 960 272 940 272 H 640 Q 620 272 620 282" fill="none" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M620 368 V 418" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- brain -->
+  <g filter="url(#shadow)">
+    <rect x="190" y="428" width="860" height="112" rx="16" fill="#141a33" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="214" y="444" width="76" height="22" rx="11" fill="url(#accent)"/>
+    <text x="228" y="459" class="tag">BRAIN</text>
+    <text x="214" y="492" class="box-title">Freefall v0.2 brain — planner (open-source, MIT)</text>
+    <text x="214" y="516" class="box-sub">freefall serve · provider=openai-compatible:&lt;model&gt; · decider=local · any OpenAI-compatible base URL</text>
+    <text x="214" y="534" class="mono">ws://127.0.0.1:8785/v1/session  ·  client↔brain v1 protocol (frames, ax.elements, computer.commands)</text>
+  </g>
+
+  <!-- brain to executor / executor -->
+  <path d="M620 540 V 576" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="634" y="560" class="edge-label">commands ↓ (results ↑)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="560" y="582" width="580" height="114" rx="16" fill="#162033" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="584" y="598" width="96" height="22" rx="11" fill="url(#accent)"/>
+    <text x="596" y="613" class="tag">EXECUTOR</text>
+    <text x="584" y="646" class="box-title">Skyclick Orca executor (src/skyclick/)</text>
+    <text x="584" y="670" class="box-sub">client.py + bridge.py · X11 capture + AT-SPI geometry aligned to Orca element indexes</text>
+    <text x="584" y="688" class="mono">computer.commands → orca computer click --element-index N</text>
+  </g>
+
+  <path d="M560 640 H 470" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- orca cli -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="574" width="390" height="130" rx="16" fill="#10261f" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="88" y="610" class="box-title">Orca computer-use CLI</text>
+    <text x="88" y="636" class="box-sub">accessibility tree · background element actions</text>
+    <text x="88" y="660" class="mono">orca computer click --element-index N</text>
+    <text x="88" y="680" class="mono">type-text · press-key · hotkey · scroll</text>
+  </g>
+
+  <!-- target app -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="736" width="390" height="62" rx="14" fill="#13203a" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="88" y="764" class="box-title">Linux app on X11</text>
+    <text x="88" y="784" class="box-sub">gnome-calculator · Nautilus · any AT-SPI app</text>
+  </g>
+  <path d="M259 704 V 730" stroke="#7dd3fc" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- AppImage side note -->
+  <g opacity="0.95">
+    <rect x="900" y="716" width="436" height="82" rx="14" fill="#1a1730" stroke="#818cf8" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+    <text x="922" y="744" class="box-title">Official Freefall Linux AppImage</text>
+    <text x="922" y="766" class="box-sub">downloaded &amp; SHA-256 verified by install.sh (~74 MB)</text>
+    <text x="922" y="784" class="mono">optional standalone brain / client · not committed to git</text>
+  </g>
+
+  <text x="64" y="822" class="foot">No raw XTest / coordinate input from Skyclick: every action is an Orca accessibility command, so the accessibility tree stays the source of truth.</text>
+</svg>

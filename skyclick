@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Skyclick launcher. Uses the install venv if present, otherwise the system
+# Python (which needs python3-gi, websockets, Pillow for local development).
+set -euo pipefail
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+if [ -n "${SKYCLICK_PYTHON:-}" ]; then
+  PY="$SKYCLICK_PYTHON"
+elif [ -x "$HOME/.local/share/skyclick/venv/bin/python" ]; then
+  PY="$HOME/.local/share/skyclick/venv/bin/python"
+else
+  PY="$(command -v python3)"
+fi
+export PYTHONPATH="$REPO/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m skyclick.cli "$@"
