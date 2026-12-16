@@ -1,10 +1,7 @@
 MIT License
 
 Copyright (c) 2026 skyclick contributors
-
-Portions of the Freefall protocol client and Orca bridge are adapted from
-Freefall (https://github.com/walidboulanouar/freefall),
-Copyright (c) 2026 Freefall contributors, licensed under the MIT License.
+Portions adapted from Freefall, Copyright (c) 2026 Freefall contributors (https://github.com/walidboulanouar/freefall)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
