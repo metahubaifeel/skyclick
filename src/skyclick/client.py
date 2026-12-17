@@ -27,6 +27,7 @@ from io import BytesIO
 
 from . import bridge  # noqa: E402
 from .brain import ensure_freefall_importable  # noqa: E402
+from .overlay import Overlay  # noqa: E402
 
 import websockets  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -88,6 +89,8 @@ class SkyclickClient:
         self.last_focus_role: str = ""
         self.terminal_seen = None
         self._pending_capture: asyncio.Task | None = None
+        self.overlay = Overlay(enabled=getattr(args, "overlay", True))
+        self.display_text = getattr(args, "display_text", None) or args.text
 
     # -- wire helpers -----------------------------------------------------
     def now(self) -> float:
@@ -143,7 +146,9 @@ class SkyclickClient:
                 item["enabled"] = False
             wire.append(item)
         self.tables[table_id] = LocalTable(table_id, wire)
-        if len(self.tables) > 8:
+        # Keep plenty of recent tables: the planner may still refer to an
+        # older frame's element table while the screen has not changed.
+        if len(self.tables) > 256:
             oldest = next(iter(self.tables))
             if oldest != table_id:
                 self.tables.pop(oldest, None)
@@ -189,6 +194,17 @@ class SkyclickClient:
                 return table.get(el.get("n"))
         return None
 
+    def _action_hud(self, label: str, el: dict | None = None) -> None:
+        """Show the HUD state and, when we know the element rectangle, the
+        highlight ring at its on-screen centre *before* the action runs."""
+        self.overlay.hud("acting", label)
+        if el:
+            wx = int(self.window.get("x") or 0)
+            wy = int(self.window.get("y") or 0)
+            gx = wx + int(el.get("x") or 0) + int(el.get("w") or 0) // 2
+            gy = wy + int(el.get("y") or 0) + int(el.get("h") or 0) // 2
+            self.overlay.highlight(gx, gy, label)
+
     async def execute(self, cmd: dict) -> dict:
         cmd_id = cmd["cmd_id"]
         line = cmd.get("line", "")
@@ -219,6 +235,13 @@ class SkyclickClient:
         if verb in ("el_press", "el_type", "el_focus"):
             sent = self._element_from_cmd(cmd, parsed) or {}
             idx = int(a["el"])
+            title = (sent.get("title") or "").strip()
+            role = (sent.get("role") or "").strip().lower()
+            if verb == "el_type":
+                label = f"输入到 {title or role or '元素'}"
+            else:
+                label = f"点击 {title} 按钮" if title else f"点击 {role or '元素'}"
+            self._action_hud(label, sent)
             if verb == "el_press":
                 res = await asyncio.to_thread(bridge.act, self.app, "click", {"element_index": idx})
             elif verb == "el_type":
@@ -253,6 +276,9 @@ class SkyclickClient:
             if a.get("button", "left") == "left" and a.get("count", 1) == 1 and self.elements:
                 hit = bridge.find_element_at({"elements": self.elements}, x, y)
                 if hit is not None:
+                    title = (hit.get("title") or "").strip()
+                    label = f"点击 {title} 按钮" if title else "点击目标元素"
+                    self._action_hud(label, hit)
                     res = await asyncio.to_thread(bridge.act, self.app, verb, {"element_index": hit["n"]})
                     if res.get("ok"):
                         role = (hit.get("role") or "").lower()
@@ -333,6 +359,20 @@ class SkyclickClient:
 
     # -- main loop --------------------------------------------------------
     async def run(self) -> int:
+        self.overlay.start()
+        self.overlay.heard(self.display_text)
+        try:
+            return await self._run()
+        finally:
+            if self.terminal_seen == "done":
+                self.overlay.done("完成 ✓")
+            elif self.terminal_seen == "stopped":
+                self.overlay.done("已停止")
+            elif self.terminal_seen:
+                self.overlay.done("结束")
+            self.overlay.close(1.4 if self.terminal_seen else 0.2)
+
+    async def _run(self) -> int:
         # One full Orca read at start: primes Orca's snapshot cache (for
         # `click --element-index N`) and aligns Orca's element indexes to
         # AT-SPI geometry.
@@ -380,6 +420,7 @@ class SkyclickClient:
                         f"session {self.session} brain={ev['data'].get('brain')} "
                         f"provider={ev['data'].get('provider')} decider={ev['data'].get('decider')}"
                     )
+                    self.overlay.thinking()
                     break
                 if ev["type"] == "error":
                     self.log(f"brain error: {ev['data']}")
@@ -421,11 +462,18 @@ class SkyclickClient:
                     self.log(f"say: {data.get('text')}")
                 elif etype == "computer.label.updated":
                     self.log(f"label: {data.get('label')}")
+                    label = str(data.get("label") or "")
+                    if label == "Thinking":
+                        self.overlay.thinking()
+                    elif label in ("Working", "Acting"):
+                        self.overlay.hud("acting", "正在执行…")
                 elif etype == "task.updated":
                     self.log(f"task {data.get('task_id')} [{data.get('state')}]: {data.get('title')}")
                     if data.get("state") == "active":
                         task_id = data.get("task_id")
+                        self.overlay.thinking()
                     elif data.get("state") in ("done", "stopped"):
+                        self.overlay.done("完成 ✓" if data.get("state") == "done" else "已停止")
                         if task_id is None or data.get("task_id") == task_id:
                             self.terminal_seen = data.get("state")
                             break
@@ -447,7 +495,8 @@ class SkyclickClient:
 
 
 def run_client(cfg, app: str, text: str, brain_url: str | None = None, mode: str = "background",
-               seconds: float | None = None, dry_run: bool = False) -> int:
+               seconds: float | None = None, dry_run: bool = False, overlay: bool = True,
+               display_text: str | None = None) -> int:
     """Run one Freefall session against `app` and return an exit code."""
     import argparse
     import asyncio
@@ -460,7 +509,8 @@ def run_client(cfg, app: str, text: str, brain_url: str | None = None, mode: str
     brain_url = brain_url or f"ws://{cfg.brain.host}:{cfg.brain.port}/v1/session"
     seconds = float(seconds if seconds is not None else cfg.planner.seconds)
     args = argparse.Namespace(app=app, text=text, brain=brain_url, mode=mode,
-                              seconds=seconds, dry_run=dry_run)
+                              seconds=seconds, dry_run=dry_run, overlay=overlay,
+                              display_text=display_text or text)
     try:
         return asyncio.run(SkyclickClient(args).run())
     except KeyboardInterrupt:

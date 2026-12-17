@@ -6,6 +6,7 @@ Commands:
   demo                run the 12 × 34 calculator demo in Chinese
   doctor              check the local environment
   stop                stop the Freefall brain started by skyclick
+  mcp                 stdio MCP server (skyclick_say / observe / status / stop)
 """
 
 from __future__ import annotations
@@ -39,12 +40,14 @@ def _banner() -> None:
 
 
 def _run_instruction(cfg: Config, text: str, app: str | None, seconds: float | None,
-                     dry_run: bool, translate: bool | None, brain_url: str | None = None) -> int:
+                     dry_run: bool, translate: bool | None, brain_url: str | None = None,
+                     overlay: bool = True) -> int:
     from .client import run_client
 
     target_app = app or infer_app(text, cfg)
     print(f"[skyclick] instruction: {text}", flush=True)
     print(f"[skyclick] target app: {target_app}", flush=True)
+    print(f"[skyclick] overlay: {'on' if overlay else 'off'}", flush=True)
     prepared = prepare_instruction(text, cfg, translate=translate)
     if prepared != text:
         print(f"[skyclick] planner prompt: {prepared}", flush=True)
@@ -55,7 +58,8 @@ def _run_instruction(cfg: Config, text: str, app: str | None, seconds: float | N
         return 2
     print(f"[skyclick] {msg}", flush=True)
     code = run_client(cfg, target_app, prepared, brain_url=brain_url,
-                      seconds=seconds, dry_run=dry_run)
+                      seconds=seconds, dry_run=dry_run, overlay=overlay,
+                      display_text=text)
     print(f"[skyclick] session finished (exit {code})", flush=True)
     return code
 
@@ -63,7 +67,8 @@ def _run_instruction(cfg: Config, text: str, app: str | None, seconds: float | N
 def cmd_say(args, cfg: Config) -> int:
     _banner()
     return _run_instruction(cfg, args.text, args.app, args.seconds, args.dry_run,
-                            False if args.no_translate else None, args.brain_url)
+                            False if args.no_translate else None, args.brain_url,
+                            overlay=not getattr(args, "no_overlay", False))
 
 
 def cmd_listen(args, cfg: Config) -> int:
@@ -104,14 +109,16 @@ def cmd_listen(args, cfg: Config) -> int:
         print("[skyclick] empty transcript; nothing to do", file=sys.stderr)
         return 2
     return _run_instruction(cfg, text, args.app, args.seconds, args.dry_run,
-                            False if args.no_translate else None, args.brain_url)
+                            False if args.no_translate else None, args.brain_url,
+                            overlay=not getattr(args, "no_overlay", False))
 
 
 def cmd_demo(args, cfg: Config) -> int:
     _banner()
     text = args.text or "用计算器算 12 乘 34"
     return _run_instruction(cfg, text, args.app or "gnome-calculator", args.seconds,
-                            args.dry_run, False if args.no_translate else None, None)
+                            args.dry_run, False if args.no_translate else None, None,
+                            overlay=not getattr(args, "no_overlay", False))
 
 
 def cmd_doctor(args, cfg: Config) -> int:
@@ -159,6 +166,12 @@ def cmd_stop(args, cfg: Config) -> int:
     return 0
 
 
+def cmd_mcp(args, cfg: Config) -> int:
+    from .mcp_server import serve
+
+    return serve()
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="skyclick",
@@ -175,6 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     say.add_argument("--dry-run", action="store_true", help="plan only; do not execute Orca actions")
     say.add_argument("--no-translate", action="store_true", help="send Chinese directly to the Freefall planner")
     say.add_argument("--brain-url", help="existing Freefall brain WebSocket URL")
+    say.add_argument("--no-overlay", action="store_true", help="disable the screen HUD / cursor companion")
     say.set_defaults(func=cmd_say)
 
     listen = sub.add_parser("listen", help="push-to-talk voice instruction (local Whisper STT)")
@@ -188,6 +202,7 @@ def build_parser() -> argparse.ArgumentParser:
     listen.add_argument("--no-translate", action="store_true", help="send Chinese directly to the planner")
     listen.add_argument("--brain-url", help="existing Freefall brain WebSocket URL")
     listen.add_argument("--keep-audio", action="store_true", help="keep the recorded WAV in /tmp")
+    listen.add_argument("--no-overlay", action="store_true", help="disable the screen HUD / cursor companion")
     listen.set_defaults(func=cmd_listen)
 
     demo = sub.add_parser("demo", help="run the Chinese calculator demo (12 × 34 = 408)")
@@ -196,6 +211,7 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--seconds", type=float, default=None)
     demo.add_argument("--dry-run", action="store_true")
     demo.add_argument("--no-translate", action="store_true")
+    demo.add_argument("--no-overlay", action="store_true", help="disable the screen HUD / cursor companion")
     demo.set_defaults(func=cmd_demo)
 
     doctor = sub.add_parser("doctor", help="check environment and configuration")
@@ -203,6 +219,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     stop = sub.add_parser("stop", help="stop the Freefall brain started by skyclick")
     stop.set_defaults(func=cmd_stop)
+
+    mcp = sub.add_parser("mcp", help="run the Skyclick stdio MCP server for Claude Code / Codex / pi / Cursor")
+    mcp.set_defaults(func=cmd_mcp)
     return p
 
 

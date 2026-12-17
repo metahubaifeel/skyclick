@@ -1,0 +1,55 @@
+App=gnome-calculator (pid 778129)
+Window: "计算器", App: gnome-calculator.
+
+0 frame 计算器, Secondary Actions: win.undo, win.close, win.redo, win.paste, window.close, win.show-help-overlay, window.minimize, window.toggle-maximized, win.clear, win.copy, default.activate
+	1 panel
+		2 panel
+			3 panel
+				4 scroll pane
+					5 list
+						6 list item, Text: 12×34 = 408
+							7 panel
+								8 label 12×34, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+								9 label =, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+								10 label 408, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, link.open, clipboard.cut, link.copy, menu.popup, selection.select-all
+				11 panel
+					12 scroll pane
+						13 text 408, Secondary Actions: clipboard.copy, selection.delete, clipboard.paste, clipboard.cut, selection.select-all, menu.popup
+					14 text, Secondary Actions: clipboard.copy, clipboard.paste, selection.delete, clipboard.cut, menu.popup, selection.select-all
+			15 panel, Secondary Actions: cal.insert-character, cal.factorize, cal.square, cal.clear, cal.subtract, cal.insert-exponent, cal.solve, cal.insert-numeric-point, cal.undo
+				16 panel
+					17 push button 4
+					18 push button 7
+					19 push button 8
+					20 push button 9
+					21 push button 5
+					22 push button 6
+					23 push button mod
+					24 push button ÷
+					25 push button 1
+					26 push button 2
+					27 push button 0
+					28 push button .
+					29 push button 3
+					30 push button ×
+					31 push button −
+					32 push button +
+					33 push button π
+					34 push button √
+					35 push button x2
+					36 push button C
+					37 push button (
+					38 push button )
+					39 push button %
+					40 push button =
+		41 panel
+			42 push button 撤消
+			43 push button 基本
+			44 panel
+				45 push button 主菜单
+				46 panel
+					47 push button 最小化
+					48 push button 最大化
+					49 push button 关闭
+
+The focused UI element is text.

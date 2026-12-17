@@ -19,7 +19,7 @@ CONFIG="$CONFIG_DIR/config.toml"
 BIN_DIR="${SKYCLICK_BIN_DIR:-$HOME/.local/bin}"
 FREEFALL_DIR="$PREFIX/freefall"
 VENV="$PREFIX/venv"
-FREEFALL_COMMIT="2c67a77efcbe2b9241bc88e3819b78595f016530"
+FREEFALL_COMMIT="4ddb9ab5ba59b7576f63ae4d8a7423344bd25bee"
 FREEFALL_REPO="https://github.com/walidboulanouar/freefall.git"
 APPIMAGE="$PREFIX/Freefall-linux-x86_64.AppImage"
 APPIMAGE_URL="https://github.com/walidboulanouar/freefall/releases/download/v0.2.0/Freefall-linux-x86_64.AppImage"
@@ -97,7 +97,7 @@ say "uv: $(uv --version)"
 # 4. Freefall source + venv --------------------------------------------------
 mkdir -p "$PREFIX"
 if [ ! -d "$FREEFALL_DIR/.git" ]; then
-  say "fetching upstream Freefall v0.2.0 (commit ${FREEFALL_COMMIT:0:8})"
+  say "fetching upstream Freefall v0.2.0 + post-release Linux fixes (commit ${FREEFALL_COMMIT:0:8})"
   mkdir -p "$FREEFALL_DIR"
   git -C "$FREEFALL_DIR" init -q
   git -C "$FREEFALL_DIR" remote add origin "$FREEFALL_REPO" 2>/dev/null || true

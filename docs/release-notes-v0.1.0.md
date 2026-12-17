@@ -21,7 +21,7 @@ Repo: https://github.com/metahubaifeel/skyclick
 git clone https://github.com/metahubaifeel/skyclick.git
 cd skyclick
 ./install.sh
-export SKYCLICK_API_KEY="sk-..."
+export SKYCLICK_API_KEY="your-api-key-here"
 # edit ~/.config/skyclick/config.toml [provider] base_url / model
 skyclick doctor
 skyclick say "用计算器算 12 乘 34"

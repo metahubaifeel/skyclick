@@ -1,0 +1,6 @@
+MCP initialize: protocolVersion 2025-06-18 -> serverInfo {"name": "skyclick", "version": "0.2.0"}
+MCP tools/list (4 tools):
+TOOL skyclick_say - Run one desktop instruction through Skyclick (local Chinese/English voice pipeline, Freefall planner, Orca accessibility clicks) with the on-screen highlight ring + HUD. By default waits for completion and returns the tail of the run log; pass wait=false to return immediately and poll skyclick_status.
+TOOL skyclick_observe - Look at the current state: last task status/log tail and, optionally, the target app's accessibility tree summary and screenshot through Orca.
+TOOL skyclick_status - Return Skyclick version, brain port state, current/last task and config summary (no secrets).
+TOOL skyclick_stop - Stop the currently running Skyclick task and the Freefall brain started by Skyclick.

@@ -1,0 +1,25 @@
+MCP client: skyclick-verify (initialize + tools/list + tools/call skyclick_say)
+request: {"name":"skyclick_say","arguments":{"text":"用计算器算 12 乘 34","wait":true}}
+wall_seconds: 161.6
+
+{
+  "task_id": "sky_d055588af5",
+  "instruction": "用计算器算 12 乘 34",
+  "app": null,
+  "state": "done",
+  "pid": 778456,
+  "started_at": 1797480984.2064843,
+  "log_path": "~/.local/state/skyclick/mcp-last.log",
+  "exit_code": 0,
+  "finished_at": 1797481145.8170745,
+  "elapsed": 161.6,
+  "log_tail": "esult.\n[skyclick] reusing brain on ws://127.0.0.1:8785/v1/session\n[overlay] overlay started (pid 778574)\n[  31.16] session s_2cc7d7dc90574251a89e3afcae20b51b brain=freefall/0.2 provider=openai-compatible:gpt-6.2-sol decider=local\n[  31.16] frame #1 360x491 elements=42 (table t1)\n[  31.36] task sent: 'In Calculator, click C to clear, then click 1, 2, ×, 3, 4, and = in order, and finish after seeing the result.' (app=gnome-calculator, mode=background)\n[  31.36] label: Listening\n[  31.36] task 3 [active]: In Calculator, click C to clear, then click 1, 2, ×, 3, 4, and = in order, and finish after seeing the result.\n[  31.36] label: Thinking\n[  33.96] label: Working\n[  33.96] CMD c_000000000001 line='press #31' element={'table': 't1', 'n': 31}\n[  49.51] frame #2 360x491 elements=42 (table t2)\n[  50.60] OK  'press #31' -> orca computer {'verb': 'click', 'element_index': 31}\n[  50.60] CMD c_000000000002 line='press #20' element={'table': 't1', 'n': 20}\n[  50.95] frame #3 360x491 elements=42 (table t3)\n[  52.37] frame #4 360x491 elements=42 (table t4)\n[  66.93] frame #5 360x491 elements=42 (table t5)\n[  67.22] OK  'press #20' -> orca computer {'verb': 'click', 'element_index': 20}\n[  67.22] CMD c_000000000003 line='press #21' element={'table': 't1', 'n': 21}\n[  83.86] OK  'press #21' -> orca computer {'verb': 'click', 'element_index': 21}\n[  83.86] CMD c_000000000004 line='press #25' element={'table': 't1', 'n': 25}\n[  84.08] frame #6 360x491 elements=42 (table t6)\n[  85.55] frame #7 360x491 elements=42 (table t7)\n[  99.91] frame #8 360x491 elements=42 (table t8)\n[ 100.48] OK  'press #25' -> orca computer {'verb': 'click', 'element_index': 25}\n[ 100.48] CMD c_000000000005 line='press #24' element={'table': 't1', 'n': 24}\n[ 117.10] frame #9 360x491 elements=42 (table t9)\n[ 117.18] OK  'press #24' -> orca computer {'verb': 'click', 'element_index': 24}\n[ 117.18] CMD c_000000000006 line='press #12' element={'table': 't1', 'n': 12}\n[ 133.25] frame #10 360x491 elements=42 (table t10)\n[ 133.80] OK  'press #12' -> orca computer {'verb': 'click', 'element_index': 12}\n[ 138.16] CMD c_000000000007 line='press #35' element={'table': 't10', 'n': 35}\n[ 154.88] OK  'press #35' -> orca computer {'verb': 'click', 'element_index': 35}\n[ 154.88] frame #11 360x491 elements=42 (table t11)\n[ 157.27] task 3 [done]: In Calculator, click C to clear, then click 1, 2, ×, 3, 4, and = in order, and finish after seeing the result.\n[ 157.28] finished: done\n[skyclick] session finished (exit 0)\n",
+  "result_408": false
+}
+
+POST-RUN VERIFICATION
+- Orca AT-SPI tree after the run contains: "list item, Text: 12×34 = 408" (proof/calculator-408-tree-v0.2.0.txt).
+- Final clean screenshot: docs/screenshot-calculator-408.png.
+- Click-moment overlay screenshot (ring on the = button + HUD "点击 = 按钮"): docs/screenshot-overlay.png.
+- Pointer untouched: 809 samples at (1500, 900) before/during/after (proof/mouse-untouched.log).
+Note: result_408 above is only a log-tail text heuristic and was false because the planner's final `done` line omitted the number; the calculator screen/tree genuinely shows 408.
